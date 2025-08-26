@@ -24,3 +24,18 @@ Notes:
 - `api/notes.ts` is a serverless endpoint that uses the Supabase service role key to read/write the `notes` table. Keep the service role key secret and only use it in server-side code.
 - The browser client uses `VITE_SUPABASE_*` env vars which are prefixed for Vite and exposed to the browser at build time.
 
+Netlify deployment
+------------------
+
+This project supports Netlify hosting with Netlify Functions for the API.
+
+1. In Netlify dashboard create a new site (Import from Git). Connect your repository.
+2. Add Environment Variables (Site settings > Build & deploy > Environment):
+	- VITE_SUPABASE_URL
+	- VITE_SUPABASE_ANON_KEY
+	- SUPABASE_URL
+	- SUPABASE_SERVICE_ROLE_KEY
+3. Ensure Netlify's build command is `npm run build` and publish directory is `dist` (these are already set in `netlify.toml`).
+4. Deploy. Netlify will build the static assets and expose the function at `/.netlify/functions/notes` which the client calls via `/api/notes` (Netlify rewrites are automatic when using functions folder).
+
+
